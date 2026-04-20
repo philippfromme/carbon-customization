@@ -177,31 +177,67 @@ The payoff: this component renders correctly under any `<Theme>` scope (the `/cu
 
 Rule of thumb: if you're writing more than ~10 lines of `.cds--*` selectors to bend a component, **build a wrapper instead**.
 
-## Project layout
+## Framework comparison
 
-```
-src/
-  main.tsx                 # entry, mounts <App/>
-  App.tsx                  # routes
-  components/
-    Shell.tsx              # Carbon UI Shell with g100-themed header
-    ProcessInstanceCard.tsx     # Strategy 1: composed from Carbon primitives
-    ProcessTimeline.tsx         # Strategy 2: custom DOM + Carbon tokens
-    ProcessTimeline.scss        #   ↳ uses $spacing-*, $layer-01, type-style()
-  pages/
-    Dashboard.tsx          # tiles, tags, stats
-    Processes.tsx          # DataTable
-    Tasks.tsx              # forms, checkboxes
-    Components.tsx         # buttons / inputs / feedback showcase
-    Custom.tsx             # both custom-component strategies side-by-side
-  styles/
-    _tokens.scss           # Camunda brand tokens (colors, fonts)
-    app.scss               # @use '@carbon/react' with $theme override + font vars
-```
+This demo makes Carbon's strengths and limits concrete. If you're choosing a component framework for a product that needs its own visual identity, here's how Carbon compares to the two strongest alternatives.
 
-## References
+### Carbon
 
-- [Carbon Design System](https://carbondesignsystem.com/)
-- [Carbon themes guide](https://carbondesignsystem.com/guidelines/themes/overview/)
-- [Carbon design tokens](https://carbondesignsystem.com/elements/color/tokens/)
-- [Camunda 8 docs](https://docs.camunda.io/)
+**What it is:** A full design system (components + tokens + guidelines) built for IBM products.
+
+**Customization model:** Override ~350 color/type tokens via a Sass `$theme:` map. Switch themes per subtree with `<Theme theme="g100">`. Typography swappable via CSS custom properties.
+
+| Strength | Limit |
+|---|---|
+| Deep color token system — every component respects the theme map | No global border-radius / shape token — components are square by design |
+| Per-subtree theme switching (`<Theme>`) is first-class | No global elevation / shadow scale |
+| Excellent accessibility out of the box | No density toggle — per-component `size` prop only |
+| Rich component library (DataTable, UI Shell, Notifications…) | Component DOM is fixed — can't restructure internals without forking |
+| Custom fonts work via `--cds-*-font` vars | Override surface is color/type only; shape and motion are rigid |
+
+**Best fit:** Products that live inside or adjacent to the IBM ecosystem. Teams that want a polished, complete system and are OK with IBM's visual opinion.
+
+### Radix Primitives
+
+**What it is:** A set of unstyled, accessible React primitives (Dialog, Popover, Select, Tabs, etc.). You bring all the CSS.
+
+**Customization model:** Total control. Radix provides behavior, accessibility, and keyboard handling. You own every pixel of visual output.
+
+| Strength | Limit |
+|---|---|
+| Zero visual opinion — your brand from day one | You must build and maintain all styling yourself |
+| Best-in-class accessibility (focus traps, ARIA, keyboard nav) | No pre-built "looks good out of the box" state |
+| Composable — use only the primitives you need | No design tokens, spacing scale, or theme system included |
+| Small bundle — no CSS shipped | No layout components (grid, stack) — bring your own |
+
+**Best fit:** Teams building a custom design system from scratch who want accessible primitives without inheriting someone else's visual language.
+
+### shadcn/ui
+
+**What it is:** A collection of copy-paste React components built on Radix + Tailwind CSS. Not a package — you own the source.
+
+**Customization model:** Components live in your repo. You edit them directly. Theming via Tailwind's CSS variables and a central `globals.css`.
+
+| Strength | Limit |
+|---|---|
+| Full ownership — every component is a file you can change | No upstream updates — you maintain the code |
+| Radius, shadows, colors, spacing all customizable via CSS variables | Requires Tailwind CSS (opinionated utility-first approach) |
+| Beautiful defaults that are easy to re-brand | Smaller component set than Carbon (no DataTable, UI Shell, etc.) |
+| Growing ecosystem (charts, blocks, themes) | Accessibility inherited from Radix — good but not battle-tested at IBM scale |
+| Dark mode works out of the box | Some complex patterns (data grids, tree views) not covered |
+
+**Best fit:** Teams that want beautiful, accessible components they fully own, are comfortable with Tailwind, and prefer editing source over configuring tokens.
+
+### Verdict
+
+| Dimension | Carbon | Radix | shadcn/ui |
+|---|---|---|---|
+| Color theming | Excellent | N/A (bring your own) | Good (CSS vars) |
+| Typography theming | Good (CSS vars) | N/A | Good (Tailwind) |
+| Shape (radius, shadow) | Not supported | Full control | Full control |
+| Component richness | Very high | Low (primitives only) | Medium |
+| Accessibility | Excellent | Excellent | Good (via Radix) |
+| Brand ownership | Partial — IBM opinion persists in shape/motion | Total | Total |
+| Maintenance burden | Low (upstream updates) | High (all CSS is yours) | Medium (source is yours) |
+
+**If your goal is a fully branded product** that doesn't look like an IBM app, **Radix or shadcn/ui** gives you the control you need. Carbon is the right choice when you want a complete, polished system and your brand can live within its color + type customization surface.
