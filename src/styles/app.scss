@@ -73,3 +73,90 @@ h1, h2, h3, h4, h5, h6,
 code, pre, .cds--snippet, .cds--code-snippet {
   font-family: var(--cds-mono-font), monospace !important;
 }
+
+// ---------------------------------------------------------------------------
+// ROUNDED CORNERS EXPERIMENT
+// Carbon has no global border-radius token. Every component that needs rounding
+// must be targeted individually. This list is necessarily incomplete — dropdowns,
+// popovers, tooltips, overflow menus, date pickers, etc. all have inner elements
+// with their own hard-coded corners that don't inherit from a single variable.
+// ---------------------------------------------------------------------------
+
+$cam-radius: 6px;
+
+// Buttons
+.cds--btn {
+  border-radius: $cam-radius !important;
+}
+
+// Tags
+.cds--tag {
+  border-radius: $cam-radius !important;
+}
+
+// Text inputs & search
+.cds--text-input,
+.cds--text-area,
+.cds--search-input,
+.cds--number input[type='number'] {
+  border-radius: $cam-radius !important;
+}
+
+// Dropdowns — outer wrapper + the trigger button
+.cds--dropdown,
+.cds--list-box,
+.cds--list-box__menu {
+  border-radius: $cam-radius !important;
+}
+
+// Tiles
+.cds--tile {
+  border-radius: $cam-radius !important;
+}
+
+// Notifications
+.cds--toast-notification,
+.cds--inline-notification,
+.cds--actionable-notification {
+  border-radius: $cam-radius !important;
+}
+
+// Modal
+.cds--modal-container {
+  border-radius: $cam-radius !important;
+}
+
+// Code snippets
+.cds--snippet {
+  border-radius: $cam-radius !important;
+}
+
+// Toggle — the track
+.cds--toggle__switch {
+  border-radius: 999px !important; // pill shape by default, stays pill
+}
+
+// Progress bar
+.cds--progress-bar__bar,
+.cds--progress-bar__track {
+  border-radius: $cam-radius !important;
+}
+
+// Data table — the container
+.cds--data-table-container {
+  border-radius: $cam-radius !important;
+  overflow: hidden; // clip inner table corners
+}
+
+// ----------- Things that break or look inconsistent -----------
+// 1. Dropdown menu items have no radius — the menu is rounded but items aren't,
+//    creating a visible gap between the rounded container and square first/last items.
+// 2. Multi-select tags inside dropdowns don't inherit the tag radius without
+//    targeting .cds--list-box__selection .cds--tag, which may interfere with layout.
+// 3. Date picker calendar popover has deeply nested elements — rounding the outer
+//    container clips the header but the inner day cells remain square.
+// 4. Tooltip arrows don't adapt to rounded containers.
+// 5. Overflow menu items and context menus are unaffected.
+// 6. Focus rings remain rectangular/square — Carbon draws them as outlines,
+//    and outline-style does not support border-radius in all browsers.
+// 7. Checkbox and radio visual indicators keep their native shapes (square/circle).

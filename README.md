@@ -4,6 +4,26 @@ A small demo application that uses [IBM Carbon](https://carbondesignsystem.com/)
 
 The goal is not to ship a product — it's to **explore how far Carbon's official theming surface stretches** when you try to give it a non-IBM brand identity.
 
+> **Branch: `rounded-corners`**
+>
+> This branch adds `border-radius: 6px` overrides to Carbon components to demonstrate why shape customization is painful without a global radius token.
+>
+> **What works:** Buttons, tags, tiles, inputs, notifications, modals, code snippets, and the data table container all pick up the radius.
+>
+> **What breaks or looks inconsistent:**
+>
+> 1. Dropdown menu items remain square inside a rounded container — visible gap at the first and last items.
+> 2. Multi-select tags inside list boxes need additional targeting to match.
+> 3. Date picker calendar popover has deeply nested elements — the outer container clips but inner cells stay square.
+> 4. Tooltip arrows don't adapt to rounded containers.
+> 5. Overflow menus and context menus are unaffected.
+> 6. Focus rings stay rectangular — `outline` doesn't follow `border-radius` consistently.
+> 7. Checkbox and radio visual indicators keep their native shapes.
+>
+> The override block in [src/styles/app.scss](src/styles/app.scss) is ~80 lines of `!important` rules targeting individual class names. This is exactly the kind of maintenance burden you avoid with frameworks that offer a global shape/radius token (like shadcn/ui's `--radius` CSS variable).
+>
+> Compare the screenshots on this branch with `main` to see the visual difference and the inconsistencies.
+
 ## Stack
 
 - Vite + React 18 + TypeScript
