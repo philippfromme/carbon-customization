@@ -1,0 +1,106 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/motion' as *;
+
+// Custom component built from scratch.
+// All colors / spacing / typography pulled from Carbon's token system,
+// so it inherits theme overrides + dark mode automatically.
+
+.process-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+  padding: $spacing-05;
+  background: $layer-01;
+  border: 1px solid $border-subtle-01;
+}
+
+.process-timeline__title {
+  @include type-style('heading-03');
+  color: $text-primary;
+  margin: 0;
+}
+
+.process-timeline__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: $border-subtle-01;
+  }
+}
+
+.process-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: $spacing-04;
+  padding: $spacing-03 0;
+  align-items: start;
+}
+
+.process-timeline__marker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: $layer-01;
+  border: 2px solid $border-strong-01;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  color: $icon-secondary;
+  transition: all $duration-fast-02 motion(standard, productive);
+
+  &--done {
+    background: $support-success;
+    border-color: $support-success;
+    color: $text-on-color;
+  }
+
+  &--active {
+    background: var(--cam-orange);
+    border-color: var(--cam-orange);
+    color: $text-on-color;
+    box-shadow: 0 0 0 4px rgba(252, 93, 13, 0.18);
+  }
+
+  &--error {
+    background: $support-error;
+    border-color: $support-error;
+    color: $text-on-color;
+  }
+}
+
+.process-timeline__content {
+  min-width: 0;
+}
+
+.process-timeline__step {
+  @include type-style('body-compact-01');
+  color: $text-primary;
+  font-weight: 500;
+  margin: 0;
+}
+
+.process-timeline__detail {
+  @include type-style('label-01');
+  color: $text-secondary;
+  margin-top: $spacing-02;
+}
+
+.process-timeline__time {
+  @include type-style('code-01');
+  color: $text-helper;
+  white-space: nowrap;
+}

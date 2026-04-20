@@ -1,0 +1,27 @@
+// Camunda brand tokens
+// Derived from Camunda's visual identity (camunda.com / docs.camunda.io)
+// Primary: signature Camunda Orange. Surfaces: deep navy for dark UI shell.
+
+$camunda-orange:        #FC5D0D;
+$camunda-orange-hover:  #E44E00;
+$camunda-orange-active: #C44400;
+$camunda-orange-light:  #FFE3D1;
+
+$camunda-navy-900:      #0D1318; // deepest shell background
+$camunda-navy-800:      #14212E; // shell / header
+$camunda-navy-700:      #1C2A39; // panels
+$camunda-navy-600:      #2C3E50;
+$camunda-navy-500:      #486581;
+
+$camunda-ink:           #1B1F23;
+$camunda-paper:         #F4F6F8;
+$camunda-paper-hover:   #E8ECF0;
+
+$camunda-success:       #10B981;
+$camunda-warning:       #F59E0B;
+$camunda-danger:        #EF4444;
+$camunda-info:          #3B82F6;
+
+// Typography
+$camunda-font-sans:  'Inter', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$camunda-font-mono:  'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;

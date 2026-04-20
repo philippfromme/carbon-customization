@@ -1,0 +1,75 @@
+@use './tokens' as cam;
+
+@use '@carbon/react' with (
+  $css--reset: true,
+  $css--default-type: true,
+  $css--body: true,
+  $theme: (
+    background:            #F4F6F8,
+    background-hover:      #E8ECF0,
+    background-active:     #DDE3E8,
+    background-selected:   #FFE3D1,
+    layer-01:              #FFFFFF,
+    layer-02:              #F4F6F8,
+    layer-03:              #FFFFFF,
+    layer-hover-01:        #E8ECF0,
+    layer-accent-01:       #E8ECF0,
+    field-01:              #FFFFFF,
+    field-02:              #F4F6F8,
+    border-subtle-00:      #E1E6EB,
+    border-subtle-01:      #E1E6EB,
+    border-strong-01:      #C5CDD4,
+    text-primary:          #1B1F23,
+    text-secondary:        #455160,
+    text-placeholder:      #8A95A1,
+    text-on-color:         #FFFFFF,
+    text-helper:           #455160,
+    icon-primary:          #1B1F23,
+    icon-secondary:        #455160,
+    icon-on-color:         #FFFFFF,
+    link-primary:          #FC5D0D,
+    link-primary-hover:    #E44E00,
+    link-visited:          #C44400,
+    button-primary:        #FC5D0D,
+    button-secondary:      #2C3E50,
+    button-tertiary:       #FC5D0D,
+    button-danger-primary: #EF4444,
+    focus:                 #FC5D0D,
+    interactive:           #FC5D0D,
+    support-success:       #10B981,
+    support-warning:       #F59E0B,
+    support-error:         #EF4444,
+    support-info:          #3B82F6,
+  )
+);
+
+:root {
+  --cds-body-font:    #{cam.$camunda-font-sans};
+  --cds-heading-font: #{cam.$camunda-font-sans};
+  --cds-mono-font:    #{cam.$camunda-font-mono};
+
+  --cam-orange:       #{cam.$camunda-orange};
+  --cam-orange-hover: #{cam.$camunda-orange-hover};
+  --cam-orange-light: #{cam.$camunda-orange-light};
+  --cam-navy-900:     #{cam.$camunda-navy-900};
+  --cam-navy-800:     #{cam.$camunda-navy-800};
+  --cam-navy-700:     #{cam.$camunda-navy-700};
+}
+
+html, body, button, input, select, textarea {
+  font-family: var(--cds-body-font), sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+[class*='cds--type-heading'],
+[class*='cds--type-productive-heading'],
+[class*='cds--type-expressive-heading'] {
+  font-family: var(--cds-heading-font), sans-serif !important;
+  letter-spacing: -0.01em;
+}
+
+code, pre, .cds--snippet, .cds--code-snippet {
+  font-family: var(--cds-mono-font), monospace !important;
+}

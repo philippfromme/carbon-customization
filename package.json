@@ -1,0 +1,30 @@
+{
+  "name": "camunda-carbon-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "screenshots": "npm run build && node scripts/screenshot.mjs",
+    "screenshots:dev": "BASE_URL=http://localhost:5173 node scripts/screenshot.mjs"
+  },
+  "dependencies": {
+    "@carbon/icons-react": "^11.55.0",
+    "@carbon/react": "^1.71.0",
+    "@carbon/styles": "^1.70.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.27.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "playwright": "^1.59.1",
+    "sass": "^1.80.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}
